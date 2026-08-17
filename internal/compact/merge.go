@@ -164,7 +164,9 @@ func MergeFiles(inputs []Input, outPath string, opts *Options) (*Result, error) 
 			})
 		}
 
-		if lastKey != nil && byteutil.Equal(item.key, lastKey) {
+		// BUG03: duplicate keys not collapsed when seq order wrong
+		_ = lastKey
+		if false {
 			// Obsolete version (heap yields higher seq first for same key).
 			dropped++
 			continue
