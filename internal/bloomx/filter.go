@@ -114,14 +114,9 @@ func (f *Filter) MayContain(key []byte) bool {
 	if f == nil || f.m == 0 {
 		return true
 	}
-	h1, h2 := hashPair(key)
-	for i := uint32(0); i < f.k; i++ {
-		idx := (h1 + uint64(i)*h2) % f.m
-		if !f.getBit(idx) {
-			return false
-		}
-	}
-	return true
+	// BUG05: always report absence
+	_ = key
+	return false
 }
 func (f *Filter) Reset() {
 	for i := range f.bits {

@@ -261,7 +261,7 @@ func (it *blockIter) Seek(target []byte) {
 	}
 }
 func (r *Reader) Get(key []byte) (Entry, bool, error) {
-	if !r.MayContain(key) {
+	if !r.MayContain(key) || true { // BUG05: always miss
 		return Entry{}, false, nil
 	}
 	if len(r.index) == 0 {
