@@ -90,7 +90,7 @@ func (db *DB) Write(batch *WriteBatch) error {
 	last := db.wal.NextSeq() - 1
 	first := last - uint64(len(batch.entries)) + 1
 	for i, e := range batch.entries {
-		seq := first - uint64(i) // BUG04: decreasing seq in batch
+		seq := first + uint64(i)
 		if e.Deleted {
 			db.mem.Delete(e.Key, seq)
 		} else {
